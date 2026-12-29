@@ -1,0 +1,42 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Workbench from '../../components/Workbench';
+import ProofSection from '../../components/ProofSection.astro';
+import { SCENARIOS } from '../../data/scenarios';
+
+const scenario = SCENARIOS.markdown;
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: 'chatgpttoword — Markdown to Word Converter',
+    applicationCategory: 'ProductivityApplication',
+    operatingSystem: 'Any (Web Browser)',
+    url: 'https://chatgpttoword.com/markdown-to-word/',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+    description: scenario.description,
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: scenario.faqSection.items.map((f) => ({
+      '@type': 'Question',
+      name: f.question,
+      acceptedAnswer: { '@type': 'Answer', text: f.answer },
+    })),
+  },
+];
+---
+
+<BaseLayout
+  title={scenario.title}
+  description={scenario.description}
+  canonicalPath={scenario.path}
+  pageKind="tool"
+  activeNav="markdown"
+  jsonLd={jsonLd}
+>
+  <Workbench client:load scenario={scenario} />
+  <ProofSection scenario={scenario} />
+</BaseLayout>

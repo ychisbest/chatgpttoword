@@ -1,0 +1,24 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Page Not Found (404) | chatgpttoword"
+  description="The requested page could not be found. Return to chatgpttoword to convert ChatGPT replies, Markdown notes, or LaTeX equations into clean Word (.docx) files."
+  canonicalPath="/404.html"
+  pageKind="error"
+  noindex={true}
+>
+  <section class="support-shell">
+    <article class="support-paper" style="text-align:center;">
+      <p class="proof-kicker">ERROR 404</p>
+      <h1>Page Not Found</h1>
+      <p>The page you requested does not exist. Open one of our in-browser Word converters below:</p>
+      <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:24px;">
+        <a href="/" class="tb-primary" style="text-decoration:none;">ChatGPT to Word</a>
+        <a href="/markdown-to-word/" class="tb-secondary" style="text-decoration:none;">Markdown to Word</a>
+        <a href="/latex-to-word/" class="tb-secondary" style="text-decoration:none;">LaTeX &amp; Math to Word</a>
+      </div>
+    </article>
+  </section>
+</BaseLayout>

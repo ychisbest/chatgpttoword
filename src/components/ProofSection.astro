@@ -1,0 +1,123 @@
+---
+import AdNativeBanner from './ads/AdNativeBanner.astro';
+import type { RouteScenario } from '../data/scenarios';
+
+interface Props {
+  scenario: RouteScenario;
+}
+
+const { scenario } = Astro.props;
+const { proofSection, comparisonSection, faqSection } = scenario;
+---
+
+{/* Separated Compliance Ad Shelf (at least 32px clearance below interactive workbench) */}
+<section class="ad-band" aria-label="Advertisement and examples navigation">
+  <div class="ad-band-head">
+    <span class="ad-label">Advertisement</span>
+    <a class="proof-jump" href="#before-after">Exported examples ↓</a>
+  </div>
+  <AdNativeBanner />
+</section>
+
+{/* Below-the-Fold Exported Word Examples, Workflow Comparison & Collapsible FAQ */}
+<section class="proof-section" id="before-after" aria-labelledby="proof-heading">
+  <div class="proof-header">
+    <p class="proof-kicker">{proofSection.eyebrow}</p>
+    <h1 class="proof-h1" id="proof-heading">{proofSection.heading}</h1>
+    <p class="proof-lead">{proofSection.intro}</p>
+  </div>
+
+  {/* Exported .docx Preview Cards */}
+  <div class="proof-grid">
+    {
+      proofSection.cards.map((card) => (
+        <figure class="proof-card" style="margin:0;">
+          <div class="proof-card-head">
+            <h2 class="proof-card-title">{card.title}</h2>
+            <span class="proof-card-tag">{card.tag}</span>
+          </div>
+          <div class="proof-img-frame">
+            <img
+              src={card.imageSrc}
+              alt={card.imageAlt}
+              width={card.imageWidth}
+              height={card.imageHeight}
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+          <figcaption class="proof-caption">
+            <p class="proof-card-body">{card.body}</p>
+            <p class="proof-card-meta">{card.caption}</p>
+          </figcaption>
+        </figure>
+      ))
+    }
+  </div>
+
+  {/* Local In-Browser Privacy Band */}
+  <div class="studio-overview-strip">
+    <img
+      src="/images/editorial-paper-studio.webp"
+      alt="chatgpttoword structured paper layout diagram illustrating clean headings, equations, and bordered tables"
+      width="1024"
+      height="1024"
+      loading="lazy"
+      decoding="async"
+    />
+    <div class="studio-overview-copy">
+      <h2>{proofSection.privacyBand.heading}</h2>
+      <p>{proofSection.privacyBand.body}</p>
+      <div class="studio-metrics">
+        {proofSection.privacyBand.highlights.map((item) => <span>✓ {item}</span>)}
+      </div>
+    </div>
+  </div>
+
+  {/* Four-Way Workflow Comparison Table */}
+  <p class="proof-kicker">{comparisonSection.eyebrow}</p>
+  <h2 class="section-subhead">{comparisonSection.heading}</h2>
+  <p class="section-sublead">{comparisonSection.intro}</p>
+
+  <div
+    class="bench-wrapper"
+    tabindex="0"
+    role="region"
+    aria-label="Comparison of ways to move drafts into Microsoft Word"
+  >
+    <table class="bench-table">
+      <thead>
+        <tr>
+          {comparisonSection.columns.map((col) => <th scope="col">{col}</th>)}
+        </tr>
+      </thead>
+      <tbody>
+        {
+          comparisonSection.rows.map((row) => (
+            <tr class={row.highlight ? 'is-ours' : undefined}>
+              <th scope="row">{row.method}</th>
+              <td>{row.mathEquations}</td>
+              <td>{row.tablesAndLayout}</td>
+              <td>{row.privacy}</td>
+              <td>{row.cleanupNeeded}</td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+
+  {/* Collapsible Natural FAQ */}
+  <p class="proof-kicker">{faqSection.eyebrow}</p>
+  <h2 class="section-subhead">{faqSection.heading}</h2>
+  <div class="faq-list">
+    {
+      faqSection.items.map((item) => (
+        <details class="faq-item">
+          <summary>{item.question}</summary>
+          <p class="faq-answer">{item.answer}</p>
+        </details>
+      ))
+    }
+  </div>
+</section>

@@ -1,0 +1,14 @@
+# chatgpttoword (chatgpttoword.com)
+
+> Unofficial independent in-browser converter turning ChatGPT replies, Markdown notes, and LaTeX drafts into clean Microsoft Word (.docx) documents with editable Word equations, bordered tables, intact dollar figures, and formatted code blocks. Runs locally in your browser with no uploads, no accounts, and no watermarks.
+
+## Converters
+- [ChatGPT to Word](https://chatgpttoword.com/): Paste replies from ChatGPT to strip gray chat shading, keep full table borders, protect currency prices, and download editable Word equations.
+- [Markdown to Word](https://chatgpttoword.com/markdown-to-word/): Open local .md files or paste Markdown notes to export structured Word headings, bordered pipe tables, code blocks, and editable equations.
+- [LaTeX & Math to Word](https://chatgpttoword.com/latex-to-word/): Convert inline and display LaTeX formulas—including fractions, integrals, matrices, piecewise cases, and multi-line derivations—into editable Microsoft Word equations in Academic or Modern typography.
+
+## Privacy & Support
+- [Privacy Policy](https://chatgpttoword.com/privacy/)
+- [Terms of Service](https://chatgpttoword.com/terms/)
+- [Disclaimer](https://chatgpttoword.com/disclaimer/)
+- [Contact](https://chatgpttoword.com/contact/)
